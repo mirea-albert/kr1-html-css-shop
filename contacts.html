@@ -10,57 +10,113 @@
 <body id="top">
   <header class="site-header">
     <div class="site-header__inner">
-      <a class="site-header__logo" href="index.html">CyberGear</a>
-      <nav class="site-nav" aria-label="Основная навигация">
+      <a class="site-header__logo" href="index.html"><span aria-hidden="true">///</span> CyberGear</a>
+      <button class="site-header__toggle" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="Меню">☰</button>
+      <nav class="site-nav" id="main-nav" aria-label="Основная навигация">
         <ul class="site-nav__list">
-          <li class="site-nav__item"><a class="site-nav__link" href="index.html">Главная</a></li>
-          <li class="site-nav__item"><a class="site-nav__link" href="catalog.html">Каталог</a></li>
-          <li class="site-nav__item"><a class="site-nav__link" href="product.html">Товар</a></li>
-          <li class="site-nav__item"><a class="site-nav__link" href="order.html">Заказ</a></li>
-          <li class="site-nav__item"><a class="site-nav__link site-nav__link--active" href="contacts.html">Контакты</a></li>
-          <li class="site-nav__item"><a class="site-nav__link" href="index.html#advantages">Преимущества</a></li>
-          <li class="site-nav__item"><a class="site-nav__link" href="index.html#popular">Популярные товары</a></li>
-          <li class="site-nav__item"><a class="site-nav__link" href="index.html#contacts">Обратная связь</a></li>
+          <li><a class="site-nav__link" href="index.html">Главная</a></li>
+          <li><a class="site-nav__link" href="catalog.html">Каталог</a></li>
+          <li><a class="site-nav__link" href="product.html">Товары</a></li>
+          <li><a class="site-nav__link" href="about.html">О нас</a></li>
+          <li><a class="site-nav__link site-nav__link--active" href="contacts.html" aria-current="page">Контакты</a></li>
+          <li class="site-nav__control"><button class="search-trigger" type="button" aria-label="Поиск по сайту" aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k" title="Поиск (Ctrl+K)"><span aria-hidden="true"></span></button></li>
+          <li class="site-nav__control"><button class="theme-toggle" type="button" aria-label="Светлая тема" aria-pressed="false" title="Сменить тему"><span aria-hidden="true">☀</span></button></li>
+          <li><a class="button button--primary site-nav__order" href="order.html">Оформить заказ</a></li>
         </ul>
       </nav>
     </div>
   </header>
 
-  <main>
+  <main class="contacts-page">
     <nav class="breadcrumbs" aria-label="Хлебные крошки">
       <a class="breadcrumbs__link" href="index.html">Главная</a>
-      <span class="breadcrumbs__current">Контакты</span>
+      <span class="breadcrumbs__current" aria-current="page">Контакты</span>
     </nav>
 
-    <section class="section">
-      <h1 class="section__title">Контакты</h1>
-      <p class="section__description">Свяжитесь с нами по любым вопросам выбора и гарантийного обслуживания устройств.</p>
-      <ul class="contacts-list">
-        <li class="contacts-list__item"><strong>Телефон:</strong> +7 (800) 555-35-35 (бесплатно по РФ)</li>
-        <li class="contacts-list__item"><strong>E-mail:</strong> info@cybergear.ru</li>
-        <li class="contacts-list__item"><strong>Шоурум:</strong> г. Москва, пр-т Вернадского, д. 78</li>
-        <li class="contacts-list__item"><strong>Режим работы:</strong> ежедневно с 10:00 до 21:00</li>
-      </ul>
-    </section>
+    <h1>Контакты и расположение</h1>
+    <p class="contacts-page__intro">Свяжитесь с нами по вопросам выбора и гарантийного обслуживания устройств.</p>
 
-    <section class="section" id="feedback">
-      <h2 class="section__title">Обратная связь</h2>
-      <p class="section__description">Для оформления заказа воспользуйтесь отдельной страницей или формой на главной странице.</p>
-      <div class="product-detail__actions">
-        <a class="button button--primary" href="order.html">Перейти к оформлению заказа</a>
-        <a class="button button--secondary" href="index.html#contacts">Перейти к форме на главной</a>
+    <div class="contacts-page__grid">
+      <section class="contacts-card" aria-labelledby="shop-title">
+        <h2 id="shop-title">Магазин CyberGear</h2>
+        <dl>
+          <dt>Телефон</dt>
+          <dd>📞 <a class="contacts-card__phone" href="tel:+78005553535">+7 (800) 555-35-35</a></dd>
+          <dt>Электронная почта</dt>
+          <dd>✉️ <a href="mailto:info@cybergear.ru">info@cybergear.ru</a></dd>
+          <dt>Режим работы</dt>
+          <dd>🕒 Ежедневно, 10:00–21:00</dd>
+          <dt>Адрес шоурума</dt>
+          <dd>📍 <strong>Москва, пр-т Вернадского, 78</strong></dd>
+        </dl>
+        <div class="contacts-card__actions" id="feedback">
+          <p class="contacts-card__social-label">Мы в соцсетях</p>
+          <div class="social-links" role="group" aria-label="Социальные сети">
+            <a class="social-pill" href="https://vk.com" target="_blank" rel="noopener noreferrer">VK</a>
+            <a class="social-pill" href="https://t.me" target="_blank" rel="noopener noreferrer">Telegram</a>
+            <a class="social-pill" href="https://youtube.com" target="_blank" rel="noopener noreferrer">YouTube</a>
+          </div>
+          <a class="button button--primary" href="order.html">Оформить заказ</a>
+        </div>
+      </section>
+
+      <div class="contacts-card contacts-card--map">
+        <iframe title="Расположение шоурума на Яндекс Картах"
+          src="https://yandex.ru/map-widget/v1/?text=Москва%2C%20проспект%20Вернадского%2C%2078&amp;z=16"
+          loading="lazy" allowfullscreen></iframe>
       </div>
-    </section>
+    </div>
+
+    <div class="contacts-page__directions">
+      <span aria-hidden="true">🚗</span>
+      <p><strong>Как добраться</strong><br>
+        <a href="https://yandex.ru/maps/?text=Москва%2C%20проспект%20Вернадского%2C%2078">Построить маршрут до шоурума</a>
+      </p>
+    </div>
   </main>
 
   <footer class="site-footer">
     <div class="site-footer__inner">
-      <p class="site-footer__copy">&copy; 2026 CyberGear. Все права защищены.</p>
-      <p class="site-footer__info">Дисциплина: Фронтенд и бэкенд разработка</p>
+      <div class="site-footer__grid">
+        <div>
+          <p class="site-footer__heading site-footer__brand">/// CyberGear</p>
+          <p>Интернет-магазин игровой периферии и экипировки для киберспорта.</p>
+        </div>
+        <div>
+          <p class="site-footer__heading">Навигация</p>
+          <ul><li><a href="index.html">Главная</a></li>
+            <li><a href="catalog.html">Каталог</a></li>
+            <li><a href="product.html">Товары</a></li>
+            <li><a href="about.html">О нас</a></li>
+            <li><a href="contacts.html">Контакты</a></li>
+            <li><a href="index.html#advantages">Преимущества</a></li>
+            <li><a href="index.html#popular">Популярные товары</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="site-footer__heading">Связаться</p>
+          <ul>
+            <li>📞 <a href="tel:+78005553535">+7 (800) 555-35-35</a></li>
+            <li>✉️ <a href="mailto:info@cybergear.ru">info@cybergear.ru</a></li>
+            <li>🕒 Ежедневно, 10:00–21:00</li>
+          </ul>
+          <div class="social-links" role="group" aria-label="Социальные сети">
+            <a class="social-pill" href="https://vk.com" target="_blank" rel="noopener noreferrer">VK</a>
+            <a class="social-pill" href="https://t.me" target="_blank" rel="noopener noreferrer">Telegram</a>
+            <a class="social-pill" href="https://youtube.com" target="_blank" rel="noopener noreferrer">YouTube</a>
+          </div>
+        </div>
+        <div>
+          <p class="site-footer__heading">Шоурум</p>
+          <p>📍 Москва, пр-т Вернадского, 78</p>
+          <a class="button button--primary site-footer__order" href="order.html">Оформить заказ</a>
+        </div>
+      </div>
+      <p class="site-footer__bottom">&copy; 2026 CyberGear. Все права защищены.</p>
     </div>
   </footer>
 
-  <a class="back-to-top" href="#top" aria-label="Наверх">↑ Наверх</a>
+  <a class="back-to-top" href="#top" aria-label="Наверх" title="Наверх"><span aria-hidden="true"></span></a>
 
   <script src="js/main.js"></script>
 </body>

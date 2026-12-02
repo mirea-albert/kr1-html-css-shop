@@ -10,16 +10,18 @@
 <body id="top">
   <header class="site-header">
     <div class="site-header__inner">
-      <a class="site-header__logo" href="index.html">CyberGear</a>
-      <nav class="site-nav" aria-label="Основная навигация">
+      <a class="site-header__logo" href="index.html"><span aria-hidden="true">///</span> CyberGear</a>
+      <button class="site-header__toggle" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="Меню">☰</button>
+      <nav class="site-nav" id="main-nav" aria-label="Основная навигация">
         <ul class="site-nav__list">
-          <li class="site-nav__item"><a class="site-nav__link" href="index.html">Главная</a></li>
-          <li class="site-nav__item"><a class="site-nav__link site-nav__link--active" href="catalog.html">Каталог</a></li>
-          <li class="site-nav__item"><a class="site-nav__link" href="order.html">Заказ</a></li>
-          <li class="site-nav__item"><a class="site-nav__link" href="contacts.html">Контакты</a></li>
-          <li class="site-nav__item"><a class="site-nav__link" href="index.html#advantages">Преимущества</a></li>
-          <li class="site-nav__item"><a class="site-nav__link" href="index.html#popular">Популярные товары</a></li>
-          <li class="site-nav__item"><a class="site-nav__link" href="index.html#faq">Вопросы</a></li>
+          <li><a class="site-nav__link" href="index.html">Главная</a></li>
+          <li><a class="site-nav__link site-nav__link--active" href="catalog.html" aria-current="page">Каталог</a></li>
+          <li><a class="site-nav__link" href="product.html">Товары</a></li>
+          <li><a class="site-nav__link" href="about.html">О нас</a></li>
+          <li><a class="site-nav__link" href="contacts.html">Контакты</a></li>
+          <li class="site-nav__control"><button class="search-trigger" type="button" aria-label="Поиск по сайту" aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k" title="Поиск (Ctrl+K)"><span aria-hidden="true"></span></button></li>
+          <li class="site-nav__control"><button class="theme-toggle" type="button" aria-label="Светлая тема" aria-pressed="false" title="Сменить тему"><span aria-hidden="true">☀</span></button></li>
+          <li><a class="button button--primary site-nav__order" href="order.html">Оформить заказ</a></li>
         </ul>
       </nav>
     </div>
@@ -52,17 +54,20 @@
             <label class="filters-form__label" for="price-from">От</label>
             <input class="filters-form__input" id="price-from" name="price-from" type="number" min="0" placeholder="0">
             <label class="filters-form__label" for="price-to">До</label>
-            <input class="filters-form__input" id="price-to" name="price-to" type="number" min="0" placeholder="15000">
+            <input class="filters-form__input" id="price-to" name="price-to" type="number" min="0" placeholder="Без ограничения" aria-describedby="price-filter-error">
+            <p id="price-filter-error" class="form-status form-status--error" role="alert" hidden>Цена «До» должна быть не меньше цены «От».</p>
           </fieldset>
           <button class="button button--primary" type="submit">Применить</button>
+          <button class="button button--secondary" type="reset">Сбросить</button>
         </form>
       </aside>
 
       <section class="catalog-products">
-        <h2 class="section__title">Список товаров (9)</h2>
+        <h2 class="section__title">Список товаров (<span id="catalog-count" aria-live="polite">9</span>)</h2>
+        <p class="section__description" id="catalog-empty" hidden>Товары не найдены. Измените фильтры или сбросьте их.</p>
         <div class="products-grid">
           <!-- Товар 1 -->
-          <article class="product-card product-card--featured">
+          <article class="product-card product-card--featured" data-category="keyboards">
             <span class="product-card__badge product-card__badge--hit">Хит</span>
             <h3 class="product-card__title">Клавиатура Vortex Pro</h3>
             <p class="product-card__description">Механика Cherry MX Red, PBT кейкапы, RGB-подсветка.</p>
@@ -74,7 +79,7 @@
           </article>
 
           <!-- Товар 2 -->
-          <article class="product-card product-card--discount">
+          <article class="product-card product-card--discount" data-category="mice">
             <span class="product-card__badge">Скидка</span>
             <h3 class="product-card__title">Мышь Phantom Sensor</h3>
             <p class="product-card__description">Сенсор 26 000 DPI, 58 грамм, беспроводное подключение.</p>
@@ -86,7 +91,7 @@
           </article>
 
           <!-- Товар 3 -->
-          <article class="product-card">
+          <article class="product-card" data-category="headsets">
             <span class="product-card__badge product-card__badge--new">Новинка</span>
             <h3 class="product-card__title">Гарнитура Titan 7.1</h3>
             <p class="product-card__description">Звук 7.1 Surround, драйверы 53 мм, съёмный микрофон.</p>
@@ -98,9 +103,9 @@
           </article>
 
           <!-- Товар 4 -->
-          <article class="product-card">
+          <article class="product-card" data-category="accessories">
             <span class="product-card__badge product-card__badge--hit">Хит</span>
-            <h3 class="product-card__title">Коврик CyberGlide XL</h3>
+            <h3 id="catalog-product-4" class="product-card__title">Коврик CyberGlide XL</h3>
             <p class="product-card__description">Большой игровой ковёр с влагозащитным покрытием Speed/Control.</p>
             <p class="product-card__price">1 990 &#8381;</p>
             <div class="product-card__actions">
@@ -110,9 +115,9 @@
           </article>
 
           <!-- Товар 5 -->
-          <article class="product-card product-card--discount">
+          <article class="product-card product-card--discount" data-category="mice">
             <span class="product-card__badge">Скидка</span>
-            <h3 class="product-card__title">Мышь Shadow Wireless</h3>
+            <h3 id="catalog-product-5" class="product-card__title">Мышь Shadow Wireless</h3>
             <p class="product-card__description">Эргономичная соревновательная мышь с оптическими свитчами.</p>
             <p class="product-card__price">4 290 &#8381;</p>
             <div class="product-card__actions">
@@ -122,9 +127,9 @@
           </article>
 
           <!-- Товар 6 -->
-          <article class="product-card">
+          <article class="product-card" data-category="accessories">
             <span class="product-card__badge product-card__badge--new">Новинка</span>
-            <h3 class="product-card__title">Микрофон StreamCast Pro</h3>
+            <h3 id="catalog-product-6" class="product-card__title">Микрофон StreamCast Pro</h3>
             <p class="product-card__description">Студийный конденсаторный USB-микрофон с встроенным поп-фильтром.</p>
             <p class="product-card__price">7 490 &#8381;</p>
             <div class="product-card__actions">
@@ -134,9 +139,9 @@
           </article>
 
           <!-- Товар 7 -->
-          <article class="product-card">
+          <article class="product-card" data-category="headsets">
             <span class="product-card__badge product-card__badge--new">Новинка</span>
-            <h3 class="product-card__title">Наушники Apex Earbuds</h3>
+            <h3 id="catalog-product-7" class="product-card__title">Наушники Apex Earbuds</h3>
             <p class="product-card__description">Внутриканальные TWS-наушники со сверхнизкой задержкой 35 мс.</p>
             <p class="product-card__price">3 990 &#8381;</p>
             <div class="product-card__actions">
@@ -146,8 +151,8 @@
           </article>
 
           <!-- Товар 8 -->
-          <article class="product-card">
-            <h3 class="product-card__title">Держатель CyberBungee</h3>
+          <article class="product-card" data-category="accessories">
+            <h3 id="catalog-product-8" class="product-card__title">Держатель CyberBungee</h3>
             <p class="product-card__description">Утяжелённый держатель провода мыши с гибкой пружиной и RGB.</p>
             <p class="product-card__price">1 490 &#8381;</p>
             <div class="product-card__actions">
@@ -157,9 +162,9 @@
           </article>
 
           <!-- Товар 9 -->
-          <article class="product-card product-card--discount">
+          <article class="product-card product-card--discount" data-category="accessories">
             <span class="product-card__badge">Скидка</span>
-            <h3 class="product-card__title">Веб-камера StreamCam 2K</h3>
+            <h3 id="catalog-product-9" class="product-card__title">Веб-камера StreamCam 2K</h3>
             <p class="product-card__description">Четкая 2K-картинка при 60 FPS с автофокусом и шторкой приватности.</p>
             <p class="product-card__price">6 190 &#8381;</p>
             <div class="product-card__actions">
@@ -174,12 +179,46 @@
 
   <footer class="site-footer">
     <div class="site-footer__inner">
-      <p class="site-footer__copy">&copy; 2026 CyberGear. Все права защищены.</p>
-      <p class="site-footer__info">Дисциплина: Фронтенд и бэкенд разработка</p>
+      <div class="site-footer__grid">
+        <div>
+          <p class="site-footer__heading site-footer__brand">/// CyberGear</p>
+          <p>Интернет-магазин игровой периферии и экипировки для киберспорта.</p>
+        </div>
+        <div>
+          <p class="site-footer__heading">Навигация</p>
+          <ul><li><a href="index.html">Главная</a></li>
+            <li><a href="catalog.html">Каталог</a></li>
+            <li><a href="product.html">Товары</a></li>
+            <li><a href="about.html">О нас</a></li>
+            <li><a href="contacts.html">Контакты</a></li>
+            <li><a href="index.html#advantages">Преимущества</a></li>
+            <li><a href="index.html#popular">Популярные товары</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="site-footer__heading">Связаться</p>
+          <ul>
+            <li>📞 <a href="tel:+78005553535">+7 (800) 555-35-35</a></li>
+            <li>✉️ <a href="mailto:info@cybergear.ru">info@cybergear.ru</a></li>
+            <li>🕒 Ежедневно, 10:00–21:00</li>
+          </ul>
+          <div class="social-links" role="group" aria-label="Социальные сети">
+            <a class="social-pill" href="https://vk.com" target="_blank" rel="noopener noreferrer">VK</a>
+            <a class="social-pill" href="https://t.me" target="_blank" rel="noopener noreferrer">Telegram</a>
+            <a class="social-pill" href="https://youtube.com" target="_blank" rel="noopener noreferrer">YouTube</a>
+          </div>
+        </div>
+        <div>
+          <p class="site-footer__heading">Шоурум</p>
+          <p>📍 Москва, пр-т Вернадского, 78</p>
+          <a class="button button--primary site-footer__order" href="order.html">Оформить заказ</a>
+        </div>
+      </div>
+      <p class="site-footer__bottom">&copy; 2026 CyberGear. Все права защищены.</p>
     </div>
   </footer>
 
-  <a class="back-to-top" href="#top" aria-label="Наверх">↑ Наверх</a>
+  <a class="back-to-top" href="#top" aria-label="Наверх" title="Наверх"><span aria-hidden="true"></span></a>
 
   <dialog class="order-dialog" id="order-dialog" aria-labelledby="order-dialog-title">
     <div class="order-dialog__content">
