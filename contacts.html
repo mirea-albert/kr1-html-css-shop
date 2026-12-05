@@ -6,8 +6,10 @@
   <meta name="description" content="Контактная информация интернет-магазина CyberGear.">
   <title>Контакты — CyberGear</title>
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
 </head>
 <body id="top">
+  <a class="skip-link" href="#main-content">К основному содержимому</a>
   <header class="site-header">
     <div class="site-header__inner">
       <a class="site-header__logo" href="index.html"><span aria-hidden="true">///</span> CyberGear</a>
@@ -27,7 +29,7 @@
     </div>
   </header>
 
-  <main class="contacts-page">
+  <main id="main-content" tabindex="-1" class="contacts-page">
     <nav class="breadcrumbs" aria-label="Хлебные крошки">
       <a class="breadcrumbs__link" href="index.html">Главная</a>
       <span class="breadcrumbs__current" aria-current="page">Контакты</span>
@@ -118,6 +120,7 @@
 
   <a class="back-to-top" href="#top" aria-label="Наверх" title="Наверх"><span aria-hidden="true"></span></a>
 
-  <script src="js/main.js"></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/main.js" defer></script>
 </body>
 </html>

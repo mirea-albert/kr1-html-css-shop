@@ -1,0 +1,119 @@
+/* Mobile First: базовые раскладки рассчитаны на узкий экран. */
+img {
+  max-width: 100%;
+}
+
+.catalog-layout,
+.product-detail,
+.order-page-layout {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.catalog-layout {
+  grid-template-areas: "filters" "products";
+}
+
+.catalog-filters {
+  position: static;
+}
+
+.advantages-grid,
+.products-grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.table-wrapper {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.table-wrapper .product-table {
+  min-width: 440px;
+}
+
+.skip-link {
+  position: fixed;
+  inset: 12px auto auto 12px;
+  z-index: 1000;
+  transform: translateY(calc(-100% - 24px));
+  padding: 8px 16px;
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 3px;
+}
+
+#main-content {
+  scroll-margin-top: 72px;
+}
+
+@media (min-width: 600px) {
+  .advantages-grid,
+  .products-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .product-detail {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 992px) {
+  .catalog-layout {
+    grid-template-columns: 260px minmax(0, 1fr);
+    grid-template-areas: "filters products";
+  }
+
+  .catalog-filters {
+    position: sticky;
+  }
+
+  .order-page-layout {
+    grid-template-columns: minmax(0, 1fr) 340px;
+  }
+
+  .advantages-grid,
+  .products-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.product-card__badge {
+  background-color: #b51c45;
+}
+
+.product-card__badge--hit {
+  background-color: var(--accent-primary);
+}
+
+.product-card__badge--new {
+  background-color: #096b3d;
+}
+
+.player-feature__caption a {
+  text-decoration: underline;
+}
+
+.product-card__actions,
+.product-detail__actions {
+  flex-wrap: wrap;
+}
+
+.catalog-products,
+.filters-form__fieldset,
+.product-detail__info,
+.order-form--page {
+  min-width: 0;
+}
+
+.order-dialog {
+  max-height: calc(100dvh - 24px);
+  overflow-y: auto;
+}

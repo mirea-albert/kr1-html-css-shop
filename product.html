@@ -6,8 +6,10 @@
   <meta name="description" content="Клавиатура Vortex Pro — подробные характеристики и заказ в магазине CyberGear.">
   <title>Клавиатура Vortex Pro — CyberGear</title>
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
 </head>
 <body id="top">
+  <a class="skip-link" href="#main-content">К основному содержимому</a>
   <header class="site-header">
     <div class="site-header__inner">
       <a class="site-header__logo" href="index.html"><span aria-hidden="true">///</span> CyberGear</a>
@@ -27,7 +29,7 @@
     </div>
   </header>
 
-  <main>
+  <main id="main-content" tabindex="-1">
     <nav class="breadcrumbs" aria-label="Хлебные крошки">
       <a class="breadcrumbs__link" href="index.html">Главная</a>
       <a class="breadcrumbs__link" href="catalog.html">Каталог</a>
@@ -37,7 +39,7 @@
     <section class="section">
       <div class="product-detail">
         <div class="product-detail__media">
-          <img class="product-detail__image" src="images/product-1.jpg" alt="Игровая клавиатура Vortex Pro">
+          <img class="product-detail__image" width="500" height="365" src="images/product-1.jpg" alt="Игровая клавиатура Vortex Pro">
         </div>
         <div class="product-detail__info">
           <span class="product-card__badge product-card__badge--hit">Хит продаж</span>
@@ -54,6 +56,8 @@
 
     <section class="section">
       <h2 class="section__title">Технические характеристики</h2>
+      <p class="section__description" id="price-example"></p>
+      <div class="table-wrapper" tabindex="0" role="region" aria-label="Таблица технических характеристик">
       <table class="product-table">
         <caption class="product-table__caption">Характеристики игровой клавиатуры Vortex Pro</caption>
         <thead>
@@ -89,6 +93,7 @@
           </tr>
         </tbody>
       </table>
+      </div>
     </section>
   </main>
 
@@ -170,6 +175,7 @@
     </div>
   </dialog>
 
-  <script src="js/main.js"></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/main.js" defer></script>
 </body>
 </html>

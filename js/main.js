@@ -4,7 +4,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const closeModalBtn = document.getElementById('close-order-dialog');
   const orderButtons = document.querySelectorAll('.product-card__button');
   const modalForm = document.getElementById('order-form');
-  const productInput = document.getElementById('order-product');
+  const productInput = modalForm?.querySelector('[name=product]');
   const modalFormStatus = document.getElementById('form-status');
 
   const openModal = (productName = '') => {
@@ -47,7 +47,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  const setupFormValidation = (formElement, statusElement, isModal = false) => {
+  const setupFormValidation = (formElement, statusElement) => {
     if (!formElement) return;
 
     formElement.addEventListener('submit', (event) => {
@@ -58,50 +58,49 @@ document.addEventListener('DOMContentLoaded', () => {
       const phoneInput = formElement.querySelector('input[name="phone"]');
       const agreeInput = formElement.querySelector('input[name="agreement"]') || formElement.querySelector('input[name="agree"]');
 
-      let isValid = true;
-      let errorMessage = '';
-
-      if (!nameInput || !nameInput.value.trim()) {
-        isValid = false;
-        errorMessage = 'Пожалуйста, введите ваше имя.';
-      } else if (!emailInput || !emailInput.value.trim() || !emailInput.checkValidity()) {
-        isValid = false;
-        errorMessage = 'Пожалуйста, введите корректный e-mail.';
-      } else if (!phoneInput || !phoneInput.value.trim()) {
-        isValid = false;
-        errorMessage = 'Пожалуйста, введите номер телефона.';
-      } else if (agreeInput && !agreeInput.checked) {
-        isValid = false;
-        errorMessage = 'Необходимо согласие на обработку персональных данных.';
+      const productSelect = formElement.querySelector('select[name="product"]');
+      const fields = [nameInput, emailInput, phoneInput, productSelect, agreeInput];
+      for (const field of fields) {
+        field?.removeAttribute('aria-invalid');
+        if (field?.getAttribute('aria-describedby') === statusElement?.id) {
+          field?.removeAttribute('aria-describedby');
+        }
       }
 
-      if (!isValid) {
+      const validation = [
+        [nameInput, !nameInput.value.trim(), 'Пожалуйста, введите ваше имя.'],
+        [emailInput, !emailInput.checkValidity(), 'Пожалуйста, введите корректный e-mail.'],
+        [phoneInput, !phoneInput.value.trim(), 'Пожалуйста, введите номер телефона.'],
+        [productSelect, productSelect && !productSelect.value, 'Пожалуйста, выберите товар.'],
+        [agreeInput, agreeInput && !agreeInput.checked, 'Необходимо согласие на обработку персональных данных.']
+      ];
+      const firstError = validation.find(([, invalid]) => invalid);
+
+      if (firstError) {
+        const [field, , errorMessage] = firstError;
+        field.setAttribute('aria-invalid', 'true');
+        if (statusElement) field.setAttribute('aria-describedby', statusElement.id);
         if (statusElement) {
           statusElement.textContent = errorMessage;
           statusElement.className = 'form-status form-status--error';
         }
+        field.focus();
         return;
       }
 
       if (statusElement) {
-        statusElement.textContent = 'Спасибо! Ваша заявка успешно принята.';
+        statusElement.textContent = 'Данные проверены. Это демонстрационная заявка.';
         statusElement.className = 'form-status form-status--success';
       }
       formElement.reset();
-
-      if (isModal) {
-        setTimeout(() => {
-          closeModal();
-        }, 2000);
-      }
     });
   };
 
-  setupFormValidation(modalForm, modalFormStatus, true);
+  setupFormValidation(modalForm, modalFormStatus);
 
   const pageOrderForm = document.getElementById('page-order-form');
   const pageFormStatus = document.getElementById('page-form-status');
-  setupFormValidation(pageOrderForm, pageFormStatus, false);
+  setupFormValidation(pageOrderForm, pageFormStatus);
 });
 const menuToggle = document.querySelector('.site-header__toggle');
 
@@ -266,4 +265,24 @@ if (filtersForm) {
     applyCatalogFilters();
   });
   filtersForm.addEventListener('reset', () => queueMicrotask(applyCatalogFilters));
+}
+
+function calculateDiscountedPrice(price, discountPercent) {
+  return Math.round(price * (100 - discountPercent)) / 100;
+}
+
+const formatPrice = new Intl.NumberFormat('ru-RU', {
+  style: 'currency',
+  currency: 'RUB',
+  maximumFractionDigits: 2
+});
+
+const priceExample = document.getElementById('price-example');
+
+if (priceExample) {
+  const {name, price, discountPercent} = priceExampleProduct;
+  const discountedPrice = calculateDiscountedPrice(price, discountPercent);
+  const message = `Пример расчёта: ${name} за ${formatPrice.format(price)} при скидке ${discountPercent}% стоила бы ${formatPrice.format(discountedPrice)}.`;
+  priceExample.textContent = message;
+  console.info(message);
 }

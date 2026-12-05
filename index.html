@@ -10,8 +10,10 @@
   <meta property="og:image" content="https://mirea-albert.github.io/kr1-html-css-shop/images/preview.jpg">
   <title>CyberGear — Главная</title>
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
 </head>
 <body id="top">
+  <a class="skip-link" href="#main-content">К основному содержимому</a>
   <header class="site-header">
     <div class="site-header__inner">
       <a class="site-header__logo" href="index.html"><span aria-hidden="true">///</span> CyberGear</a>
@@ -31,7 +33,7 @@
     </div>
   </header>
 
-  <main>
+  <main id="main-content" tabindex="-1">
     <section class="hero">
       <div class="hero__inner">
         <h1 class="hero__title">Экипировка для киберспорта</h1>
@@ -60,7 +62,7 @@
 
     <div class="section">
       <figure class="player-feature">
-        <img src="images/donk.jpg" alt="Данил Крышковец в игровой гарнитуре за монитором"
+        <img src="images/donk.jpg" srcset="images/donk-small.jpg 480w, images/donk.jpg 5313w" sizes="(max-width: 640px) 100vw, (max-width: 1200px) 60vw, 700px" alt="Данил Крышковец в игровой гарнитуре за монитором"
           width="5313" height="3542" loading="lazy" decoding="async">
         <figcaption class="player-feature__caption">
           <p class="player-feature__line">«Всё круто!»</p>
@@ -209,6 +211,7 @@
     </div>
   </dialog>
 
-  <script src="js/main.js"></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/main.js" defer></script>
 </body>
 </html>
